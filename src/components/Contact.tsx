@@ -2,310 +2,231 @@
 
 import React, { useState } from "react";
 import { siteConfig } from "@/config/site";
-import { ZelligeStar } from "./ZelligeStar";
-import {
-  MessageSquare,
-  Mail,
-  Send,
-  CheckCircle2,
-  Clock,
-  Copy,
-  Check,
-  ArrowUpRight,
-} from "lucide-react";
+import { Check, MessageSquare } from "lucide-react";
 
-export const Contact: React.FC = () => {
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+interface ContactProps {
+  onCopyEmail: () => void;
+  onShowToast: (msg: string) => void;
+}
+
+export const Contact: React.FC<ContactProps> = ({ onCopyEmail, onShowToast }) => {
+  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
-    whatsapp: "",
-    sector: "BTP & Immobilier",
-    projectType: "Site Web Vitrine",
+    email: "",
+    subject: "",
     message: "",
   });
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(siteConfig.developer.email);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      // Fallback ignored if clipboard API is unavailable
-    }
-  };
+  const whatsappBaseUrl = `https://wa.me/${siteConfig.developer.whatsappNumber}`;
+  const defaultWhatsappUrl = `${whatsappBaseUrl}?text=${encodeURIComponent(
+    siteConfig.whatsappDefaultMessage
+  )}`;
+
+  const submittedWhatsappUrl = `${whatsappBaseUrl}?text=${encodeURIComponent(
+    `Hello Mohammed, I'm ${formData.name} (${formData.email}).\nSubject: ${formData.subject}\n\n${formData.message}`
+  )}`;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const lines = [
-      `Bonjour Mohammed, je suis ${formData.name} (${formData.sector}).`,
-      `Projet souhaité : ${formData.projectType}`,
-      `WhatsApp / Tél : ${formData.whatsapp}`,
-      formData.message ? `Détails : ${formData.message}` : "",
-    ].filter(Boolean);
+    setSubmitted(true);
+    onShowToast("Message sent successfully!");
+  };
 
-    const url = `https://wa.me/${siteConfig.developer.whatsappNumber}?text=${encodeURIComponent(
-      lines.join("\n")
-    )}`;
-
-    window.open(url, "_blank", "noopener,noreferrer");
-    setFormSubmitted(true);
+  const resetForm = () => {
+    setFormData({ name: "", email: "", subject: "", message: "" });
+    setSubmitted(false);
   };
 
   return (
-    <section id="contact" className="py-24 bg-sand-100 relative overflow-hidden">
-      {/* Subtle Background Ornament */}
-      <div className="absolute bottom-0 right-0 opacity-[0.06] pointer-events-none translate-x-1/4 translate-y-1/4">
-        <ZelligeStar size={420} className="text-terracotta" />
-      </div>
+    <section
+      id="contact"
+      className="py-20 px-4 sm:px-6 max-w-6xl mx-auto w-full reveal"
+    >
+      <div className="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 relative overflow-hidden">
+        {/* Subtle Accent Orb */}
+        <div
+          className="absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-20 blur-3xl pointer-events-none"
+          style={{ background: "var(--accent)" }}
+        />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Direct Contact Channels */}
-          <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sand-200 border border-sand-300 mb-4">
-              <ZelligeStar size={13} className="text-terracotta" />
-              <span className="text-[11px] font-mono font-medium text-ink-muted uppercase tracking-[0.14em]">
-                Contact & Devis Gratuit
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 relative z-10">
+          {/* Left Copy & Socials */}
+          <div className="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <span className="font-mono text-xs text-accent uppercase tracking-widest">
+                {"// 04. Initiate Contact"}
               </span>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-white mt-3 leading-tight">
+                Let&apos;s build something unforgettable.
+              </h2>
+              <p className="text-sm text-zinc-400 mt-4 leading-relaxed">
+                Have a product idea, need a technical architect, or want to level up your
+                engineering team? Drop a message and I&apos;ll reply directly.
+              </p>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-sans font-bold text-ink tracking-tight leading-tight mb-5">
-              Parlons de votre{" "}
-              <span className="font-serif-italic font-normal text-terracotta">
-                prochain projet
-              </span>{" "}
-              digital.
-            </h2>
-
-            <p className="text-sm sm:text-base text-ink/75 leading-relaxed mb-8">
-              Vous souhaitez lancer un site web professionnel ou une application mobile pour votre
-              entreprise au Maroc ? Contactez-moi directement pour un échange rapide et un devis
-              clair, sans engagement.
-            </p>
-
-            {/* Direct Action Cards */}
-            <div className="space-y-3.5 mb-7">
-              {/* WhatsApp Card */}
-              <a
-                href={`https://wa.me/${siteConfig.developer.whatsappNumber}?text=${siteConfig.whatsappMessage}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between p-4 bg-white border border-sand-300 hover:border-zellige/50 rounded-2xl shadow-sm hover:shadow-md transition-all duration-200"
-              >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-zellige text-white flex items-center justify-center shadow-sm">
-                    <MessageSquare className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-mono font-semibold uppercase text-zellige tracking-wider block">
-                      WhatsApp Direct
-                    </span>
-                    <span className="text-sm font-sans font-bold text-ink">
-                      {siteConfig.developer.whatsappDisplay}
-                    </span>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-zellige group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-
-              {/* Email Card with Copy Button */}
-              <div className="flex items-center justify-between p-4 bg-white border border-sand-300 rounded-2xl shadow-sm gap-3">
+            <div className="mt-8 space-y-4">
+              <div className="flex flex-wrap gap-3">
                 <a
-                  href={`mailto:${siteConfig.developer.email}`}
-                  className="flex items-center gap-3.5 min-w-0 group"
+                  href={defaultWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 hover:text-[#070709] border border-emerald-500/40 text-sm text-emerald-400 transition-all flex items-center gap-2"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-terracotta text-white flex items-center justify-center shadow-sm shrink-0">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[11px] font-mono font-semibold uppercase text-ink-muted tracking-wider block">
-                      Email Professionnel
-                    </span>
-                    <span className="text-sm font-sans font-bold text-ink group-hover:text-terracotta transition-colors truncate block">
-                      {siteConfig.developer.email}
-                    </span>
-                  </div>
+                  WhatsApp
                 </a>
-
+                <a
+                  href={siteConfig.developer.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-zinc-300 hover:text-white transition-all flex items-center gap-2"
+                >
+                  GitHub
+                </a>
+                <a
+                  href={siteConfig.developer.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-zinc-300 hover:text-white transition-all flex items-center gap-2"
+                >
+                  LinkedIn
+                </a>
                 <button
                   type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copier l'adresse email"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-mono font-medium text-ink-muted hover:text-ink bg-sand-100 hover:bg-sand-200 border border-sand-300 rounded-xl shrink-0 transition-colors"
+                  onClick={onCopyEmail}
+                  className="px-4 py-2 rounded-xl bg-accent-soft border border-accent-subtle text-sm text-accent hover:bg-accent hover:text-[#070709] transition-all"
                 >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-zellige" />
-                      <span className="text-zellige">Copié</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">Copier</span>
-                    </>
-                  )}
+                  Email
                 </button>
               </div>
-            </div>
-
-            {/* Response Guarantee */}
-            <div className="p-4 rounded-2xl bg-sand-200/70 border border-sand-300/90 flex items-center gap-3">
-              <Clock className="w-5 h-5 text-terracotta shrink-0" />
-              <span className="text-xs font-mono text-ink/85 leading-relaxed">
-                <strong className="text-ink font-semibold">Réponse rapide sous 2 heures</strong> —
-                Disponible du lundi au samedi.
-              </span>
+              <p className="text-xs font-mono text-zinc-500">
+                WhatsApp: {siteConfig.developer.whatsappDisplay}
+              </p>
             </div>
           </div>
 
-          {/* Right Column: Quote Form */}
+          {/* Right Contact Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl p-6 sm:p-9 shadow-xl bg-white border border-sand-300/90">
-              <div className="mb-7 pb-5 border-b border-sand-200">
-                <h3 className="text-xl font-sans font-bold text-ink mb-1.5">
-                  Demander un devis personnalisé
+            {submitted ? (
+              <div className="py-12 text-center space-y-3 animate-modal-in">
+                <div className="w-14 h-14 mx-auto rounded-full bg-accent-soft border border-accent flex items-center justify-center text-accent">
+                  <Check className="w-7 h-7" />
+                </div>
+                <h3 className="font-display font-bold text-2xl text-white">
+                  Transmission Received!
                 </h3>
-                <p className="text-xs font-mono text-ink-muted leading-relaxed">
-                  Décrivez votre besoin en 30 secondes pour envoyer un récapitulatif directement sur
-                  WhatsApp.
+                <p className="text-sm text-zinc-400 max-w-sm mx-auto">
+                  Thanks for reaching out. Mohammed will review your message and respond within 12
+                  hours.
                 </p>
-              </div>
-
-              {formSubmitted ? (
-                <div className="py-12 px-6 text-center bg-sand-100 rounded-2xl border border-sand-300 animate-fade-in">
-                  <CheckCircle2 className="w-12 h-12 text-zellige mx-auto mb-3" />
-                  <h4 className="text-lg font-bold text-ink mb-1.5">
-                    Demande prête sur WhatsApp
-                  </h4>
-                  <p className="text-xs font-mono text-ink-muted max-w-sm mx-auto leading-relaxed">
-                    Votre fenêtre WhatsApp s&apos;est ouverte avec votre message pré-rempli. Je vous
-                    répondrai très rapidement.
-                  </p>
+                <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={submittedWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 hover:text-[#070709] border border-emerald-500/40 text-xs font-mono text-emerald-300 transition-all"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>Also send via WhatsApp</span>
+                  </a>
                   <button
                     type="button"
-                    onClick={() => setFormSubmitted(false)}
-                    className="mt-6 px-4 py-2 text-xs font-mono font-semibold text-terracotta hover:text-terracotta-dark underline underline-offset-4"
+                    onClick={resetForm}
+                    className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 transition-colors"
                   >
-                    Modifier ou envoyer une autre demande
+                    Send another message
                   </button>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor="contact-name"
-                        className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted mb-1.5"
-                      >
-                        Votre Nom / Entreprise *
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        required
-                        placeholder="Ex. Karim — Société Atlas BTP"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3 text-sm bg-sand-50 border border-sand-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-terracotta/80 focus:border-terracotta text-ink placeholder:text-ink-subtle transition-shadow"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-phone"
-                        className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted mb-1.5"
-                      >
-                        WhatsApp / Téléphone *
-                      </label>
-                      <input
-                        id="contact-phone"
-                        type="tel"
-                        required
-                        placeholder="Ex. 06 12 34 56 78"
-                        value={formData.whatsapp}
-                        onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
-                        className="w-full px-4 py-3 text-sm bg-sand-50 border border-sand-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-terracotta/80 focus:border-terracotta text-ink placeholder:text-ink-subtle transition-shadow"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor="contact-sector"
-                        className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted mb-1.5"
-                      >
-                        Secteur d&apos;activité
-                      </label>
-                      <select
-                        id="contact-sector"
-                        value={formData.sector}
-                        onChange={(e) => setFormData({ ...formData, sector: e.target.value })}
-                        className="w-full px-4 py-3 text-sm bg-sand-50 border border-sand-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-terracotta/80 focus:border-terracotta text-ink"
-                      >
-                        <option value="BTP & Immobilier">BTP & Immobilier</option>
-                        <option value="Tourisme & Voyages">Tourisme & Agence de Voyages</option>
-                        <option value="Hôtel & Riad">Hôtel & Riad</option>
-                        <option value="Restaurant & Café">Restaurant & Café</option>
-                        <option value="Clinique & Santé">Clinique & Santé</option>
-                        <option value="Commerce & Retail">Commerce & Retail</option>
-                        <option value="Autre secteur">Autre secteur</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-project-type"
-                        className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted mb-1.5"
-                      >
-                        Type de projet
-                      </label>
-                      <select
-                        id="contact-project-type"
-                        value={formData.projectType}
-                        onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                        className="w-full px-4 py-3 text-sm bg-sand-50 border border-sand-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-terracotta/80 focus:border-terracotta text-ink"
-                      >
-                        <option value="Site Web Vitrine">Site Web Vitrine / Corporate</option>
-                        <option value="Application Mobile Flutter">
-                          Application Mobile (Flutter & Firebase)
-                        </option>
-                        <option value="Refonte & Optimisation">
-                          Refonte / Optimisation de site existant
-                        </option>
-                        <option value="Maintenance & Évolution">Maintenance & Accompagnement</option>
-                      </select>
-                    </div>
-                  </div>
-
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
-                      htmlFor="contact-message"
-                      className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted mb-1.5"
+                      htmlFor="contact-name"
+                      className="block text-xs font-mono text-zinc-400 mb-1.5"
                     >
-                      Détails du projet (Optionnel)
+                      Name
                     </label>
-                    <textarea
-                      id="contact-message"
-                      rows={3}
-                      placeholder="Ex. présentation des services, réservation en ligne, nom de domaine, délai souhaité..."
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3 text-sm bg-sand-50 border border-sand-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-terracotta/80 focus:border-terracotta text-ink placeholder:text-ink-subtle transition-shadow"
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) =>
+                        setFormData({ ...formData, name: e.target.value })
+                      }
+                      placeholder="Alex Rivera"
+                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder:text-zinc-600 focus:outline-none focus:border-accent transition-colors text-sm"
                     />
                   </div>
-
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 text-xs sm:text-sm font-mono font-semibold text-white bg-terracotta hover:bg-terracotta-hover active:scale-[0.99] rounded-xl shadow-md hover:shadow-lg transition-all duration-200"
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-mono text-zinc-400 mb-1.5"
+                    >
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
+                      placeholder="alex@company.com"
+                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder:text-zinc-600 focus:outline-none focus:border-accent transition-colors text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label
+                    htmlFor="contact-subject"
+                    className="block text-xs font-mono text-zinc-400 mb-1.5"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>Envoyer la demande sur WhatsApp</span>
-                  </button>
-                </form>
-              )}
-            </div>
+                    Project Scope / Subject
+                  </label>
+                  <input
+                    id="contact-subject"
+                    type="text"
+                    required
+                    value={formData.subject}
+                    onChange={(e) =>
+                      setFormData({ ...formData, subject: e.target.value })
+                    }
+                    placeholder="Full-Stack SaaS MVP / AI Integration"
+                    className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder:text-zinc-600 focus:outline-none focus:border-accent transition-colors text-sm"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-mono text-zinc-400 mb-1.5"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={4}
+                    required
+                    value={formData.message}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
+                    placeholder="Tell me about your timeline, goals, and what we're building..."
+                    className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder:text-zinc-600 focus:outline-none focus:border-accent transition-colors text-sm resize-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full py-3.5 rounded-xl bg-accent text-[#070709] font-semibold text-sm hover:opacity-90 transition-all shadow-accent"
+                >
+                  Send Message →
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>

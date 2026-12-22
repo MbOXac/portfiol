@@ -1,159 +1,126 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { siteConfig } from "@/config/site";
-import { ZelligeStar } from "./ZelligeStar";
-import { MessageSquare, Menu, X, ArrowUpRight } from "lucide-react";
+import React, { useState } from "react";
+import { siteConfig, AccentTheme } from "@/config/site";
+import { Menu, Search, X } from "lucide-react";
+
+interface HeaderProps {
+  theme: AccentTheme;
+  onSelectTheme: (theme: AccentTheme) => void;
+  onOpenPalette: () => void;
+}
 
 const navLinks = [
-  { name: "Services", href: "#services" },
-  { name: "Réalisations", href: "#realisations" },
-  { name: "Méthode", href: "#methode" },
-  { name: "Contact", href: "#contact" },
+  { label: "Work", href: "#work" },
+  { label: "Stack", href: "#about" },
+  { label: "Timeline", href: "#timeline" },
+  { label: "Contact", href: "#contact" },
 ];
 
-export const Header: React.FC = () => {
-  const [scrolled, setScrolled] = useState(false);
+const themes: { id: AccentTheme; label: string; colorClass: string }[] = [
+  { id: "violet", label: "Electric Violet Theme", colorClass: "bg-[#8b5cf6]" },
+  { id: "cyan", label: "Cyber Cyan Theme", colorClass: "bg-[#06b6d4]" },
+  { id: "emerald", label: "Emerald Matrix Theme", colorClass: "bg-[#10b981]" },
+];
+
+export const Header: React.FC<HeaderProps> = ({
+  theme,
+  onSelectTheme,
+  onOpenPalette,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("");
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
-
-      if (window.scrollY < 160) {
-        setActiveSection("");
-        return;
-      }
-
-      const sections = ["services", "realisations", "methode", "contact"];
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 160 && rect.bottom >= 160) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "glass-header border-b border-sand-300/70 shadow-sm py-3"
-          : "bg-transparent py-5"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Identity */}
-        <a
-          href="#"
-          className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-xl p-1 -ml-1"
-        >
-          <div className="w-10 h-10 rounded-xl bg-ink text-sand-100 border border-ink/10 flex items-center justify-center shadow-sm group-hover:bg-terracotta transition-colors duration-300">
-            <ZelligeStar size={20} className="w-5 h-5 text-gold group-hover:text-white" />
+    <header className="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6">
+      <nav className="max-w-6xl mx-auto glass-card rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl">
+        {/* Logo */}
+        <a href="#" className="flex items-center gap-2.5 group">
+          <div className="w-8 h-8 rounded-lg bg-accent-soft border border-accent-subtle flex items-center justify-center font-mono font-bold text-accent text-sm transition-transform group-hover:scale-105">
+            {siteConfig.brand.monogram}
           </div>
-          <div className="flex flex-col">
-            <span className="font-serif font-bold text-base sm:text-lg text-ink tracking-tight leading-none flex items-center gap-2">
-              {siteConfig.developer.name}
-              {siteConfig.developer.availableForHire && (
-                <span
-                  className="w-2 h-2 rounded-full bg-zellige inline-block ring-4 ring-zellige/15"
-                  title="Disponible pour nouveaux projets"
-                />
-              )}
-            </span>
-            <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-ink-muted mt-1">
-              Web & Mobile • Maroc
-            </span>
-          </div>
+          <span className="font-display font-bold text-white tracking-tight text-base sm:text-lg">
+            {siteConfig.brand.prefix}
+            <span className="text-accent">{siteConfig.brand.suffix}</span>
+          </span>
         </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 bg-sand-200/70 border border-sand-300/80 rounded-full px-2 py-1.5 backdrop-blur-sm">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href.substring(1);
-            return (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
-                  isActive
-                    ? "bg-ink text-sand-100 shadow-sm"
-                    : "text-ink/80 hover:text-ink hover:bg-sand-300/50"
-                }`}
-              >
-                {link.name}
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* Primary CTA & Mobile Toggle */}
-        <div className="flex items-center gap-3">
-          <a
-            href={`https://wa.me/${siteConfig.developer.whatsappNumber}?text=${siteConfig.whatsappMessage}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-semibold tracking-wide text-white bg-terracotta hover:bg-terracotta-hover active:scale-[0.98] rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
-          >
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>Démarrer un projet</span>
-            <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2.5 rounded-xl bg-sand-200 border border-sand-300 text-ink hover:text-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors"
-            aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+        {/* Desktop Navigation Links */}
+        <div className="hidden md:flex items-center gap-1">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="px-3.5 py-2 text-sm text-zinc-400 hover:text-white transition-colors rounded-lg hover:bg-white/5"
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
-      </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-sand-100/98 backdrop-blur-xl border-b border-sand-300 px-4 pt-4 pb-6 shadow-xl animate-slide-down">
-          <div className="flex flex-col gap-1.5">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
+        {/* Right Controls: Theme Switcher + Cmd+K + Mobile Toggle */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Accent Color Switcher Pill */}
+          <div
+            className="flex items-center gap-1.5 bg-black/40 border border-white/10 rounded-full p-1"
+            title="Switch Accent Theme"
+          >
+            {themes.map((t) => {
+              const isActive = theme === t.id;
               return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`text-sm font-medium px-3.5 py-2.5 rounded-xl transition-colors ${
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => onSelectTheme(t.id)}
+                  aria-label={t.label}
+                  className={`w-4 h-4 rounded-full ${t.colorClass} transition-transform hover:scale-110 ${
                     isActive
-                      ? "bg-ink text-sand-100"
-                      : "text-ink hover:text-terracotta hover:bg-sand-200/70"
+                      ? "ring-2 ring-white/80 opacity-100"
+                      : "opacity-60 hover:opacity-100"
                   }`}
-                >
-                  {link.name}
-                </a>
+                />
               );
             })}
-            <div className="pt-3 mt-2 border-t border-sand-300">
+          </div>
+
+          {/* Cmd+K Command Palette Button */}
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 transition-all hover:border-accent-subtle"
+          >
+            <Search className="w-3.5 h-3.5 text-accent" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] rounded bg-black/60 border border-white/10 text-zinc-400">
+              ⌘K
+            </kbd>
+          </button>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? "Close Menu" : "Open Menu"}
+            className="md:hidden p-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white transition-colors"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Nav Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden max-w-6xl mx-auto mt-2 glass-card rounded-2xl p-3 border border-white/10 shadow-2xl animate-modal-in">
+          <div className="flex flex-col gap-1">
+            {navLinks.map((link) => (
               <a
-                href={`https://wa.me/${siteConfig.developer.whatsappNumber}?text=${siteConfig.whatsappMessage}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                key={link.href}
+                href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 text-xs font-mono font-semibold text-white bg-terracotta hover:bg-terracotta-hover rounded-xl shadow-sm transition-colors"
+                className="px-3.5 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5 rounded-xl transition-colors"
               >
-                <MessageSquare className="w-4 h-4" />
-                <span>Discuter sur WhatsApp</span>
+                {link.label}
               </a>
-            </div>
+            ))}
           </div>
         </div>
       )}

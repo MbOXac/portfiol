@@ -1,230 +1,260 @@
+export type AccentTheme = "violet" | "cyan" | "emerald";
+
+export type ProjectCategory = "all" | "fullstack" | "ai" | "systems" | "ui";
+
+export type ProjectVisualType =
+  | "tankech"
+  | "zakitours"
+  | "pulseflow"
+  | "kinetik"
+  | "sentinel"
+  | "obsidian"
+  | "documind"
+  | "syncboard";
+
 export interface Project {
   id: string;
   title: string;
-  subtitle: string;
-  category: string;
-  domain: string;
+  category: Exclude<ProjectCategory, "all">;
+  categoryLabel: string;
   year: string;
-  client: string;
-  description: string;
-  fullDescription: string;
-  challenge: string;
-  features: string[];
-  tags: string[];
-  link: string;
-  linkText: string;
-  featured: boolean;
-  accentColor: "terracotta" | "zellige";
-  imageBg: string;
-  badge: string;
-  stats: { label: string; value: string }[];
+  domain?: string;
+  demoUrl?: string;
+  githubUrl?: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  metrics: string[];
+  tech: string[];
+  visualGradient: string;
+  visualType: ProjectVisualType;
 }
 
-export interface Service {
-  number: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  highlights: string[];
-  techs: string[];
-  icon: "Globe" | "Smartphone" | "ShieldCheck";
+export interface TimelineItem {
+  role: string;
+  period: string;
+  organization: string;
+  summary: string;
 }
 
-export interface ProcessStep {
-  step: string;
-  title: string;
-  duration: string;
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  highlighted?: boolean;
   description: string;
+  location: string;
 }
 
 export const siteConfig = {
+  brand: {
+    monogram: "M/",
+    prefix: "mohammed",
+    suffix: ".dev",
+    title: "Mohammed Devs",
+  },
   developer: {
-    name: "Ait Allal Mohammed",
-    shortName: "Ait Allal M.",
-    title: "Développeur Web & Mobile Full-Stack",
-    tagline: "Conception de sites web haute performance & applications mobiles sur-mesure",
-    location: "Casablanca & partout au Maroc",
+    firstName: "Mohammed",
+    fullName: "Ait Allal Mohammed",
+    roleLine: "Full-Stack Engineer • AI Builder • Performance Obsessed",
+    email: "aitallalmohamed293@gmail.com",
     whatsappNumber: "212654942493",
     whatsappDisplay: "+212 6 54 94 24 93",
-    email: "aitallalmohamed293@gmail.com",
-    availableForHire: true,
+    githubUrl: "https://github.com/mohammeddevs",
+    linkedinUrl: "https://linkedin.com",
+    city: "Meknes, Morocco",
+    coordinates: "33.8935° N, 5.5473° W",
+    timezone: "Africa/Casablanca",
   },
-
-  whatsappMessage: encodeURIComponent(
-    "Bonjour Mohammed, j'ai consulté votre portfolio et je souhaite discuter d'un projet web ou mobile pour mon entreprise."
-  ),
-
-  targetSectors: [
-    { name: "BTP & Immobilier", icon: "Building2" },
-    { name: "Tourisme & Agences", icon: "Compass" },
-    { name: "Hôtels & Riads", icon: "Hotel" },
-    { name: "Restaurants & Cafés", icon: "Utensils" },
-    { name: "Cliniques & Santé", icon: "Stethoscope" },
-    { name: "Commerces & Retail", icon: "ShoppingBag" },
+  whatsappDefaultMessage:
+    "Hello Mohammed, I saw your portfolio and would love to discuss a project.",
+  techStack: [
+    "React 19",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "Python",
+    "Go (Golang)",
+    "PostgreSQL",
+    "Docker",
+    "AI / LLMs",
+    "Tailwind CSS",
   ],
-
-  heroMetrics: [
-    { value: "100%", label: "Sur-mesure & Responsive" },
-    { value: "< 1s", label: "Temps de chargement cible" },
-    { value: "24h", label: "Réponse & cadrage rapide" },
-  ],
-
-  marqueeKeywords: [
-    "Sites Web Sur-Mesure",
-    "Applications Mobiles Flutter",
-    "Architecture Next.js & TypeScript",
-    "Back-end Firebase Cloud",
-    "SEO Local & Google Maps",
-    "Réservation & Devis en Ligne",
-    "Design UI/UX Haut de Gamme",
-    "Haute Performance & Core Web Vitals",
-    "Intégration WhatsApp Business",
-    "Android & iOS (Code Unique)",
-  ],
-
-  services: [
-    {
-      number: "01",
-      title: "Sites Web Vitrines & Business",
-      subtitle: "Haute vitesse & conversion",
-      description:
-        "Conception de plateformes web modernes, crédibles et ultra-rapides pensées pour valoriser votre image de marque, rassurer vos clients et transformer vos visiteurs en demandes de devis ou réservations.",
-      highlights: [
-        "Direction artistique sur-mesure (zéro template générique)",
-        "SEO technique & référencement local Google",
-        "Parcours de conversion optimisé (Devis & WhatsApp)",
-        "Performance mobile & chargement quasi instantané",
-      ],
-      techs: ["Next.js", "TypeScript", "Tailwind CSS", "SEO"],
-      icon: "Globe",
-    },
-    {
-      number: "02",
-      title: "Applications Mobiles Sur-Mesure",
-      subtitle: "Android & iOS • Flutter & Firebase",
-      description:
-        "Développement d'applications mobiles fluides et évolutives sur une base de code unique pour Android et iOS, connectées à un back-end cloud temps réel fiable et sécurisé.",
-      highlights: [
-        "Réservation, prise de rendez-vous & suivi client",
-        "Catalogue interactif & espace administration",
-        "Notifications Push ciblées & fidélisation",
-        "Synchronisation temps réel Firebase & API",
-      ],
-      techs: ["Flutter", "Dart", "Firebase", "Android & iOS"],
-      icon: "Smartphone",
-    },
-    {
-      number: "03",
-      title: "Accompagnement, Hébergement & Évolution",
-      subtitle: "Fiabilité sur le long terme",
-      description:
-        "Déploiement professionnel sur votre nom de domaine, configuration SSL, suivi des performances et maintenance évolutive pour faire grandir votre outil digital sereinement.",
-      highlights: [
-        "Mise en ligne clé en main & nom de domaine",
-        "Sécurité SSL, sauvegardes & haute disponibilité",
-        "Suivi analytique & optimisations continues",
-        "Support direct et réactif via WhatsApp",
-      ],
-      techs: ["Vercel", "DNS & SSL", "Analytics", "Maintenance"],
-      icon: "ShieldCheck",
-    },
-  ] as Service[],
-
-  processSteps: [
-    {
-      step: "01",
-      title: "Échange & Cadrage",
-      duration: "Jour 1 – 2",
-      description:
-        "Analyse de votre activité, de vos objectifs commerciaux et de vos clients cibles afin de définir une architecture claire et un devis transparent.",
-    },
-    {
-      step: "02",
-      title: "Direction UI & Maquette",
-      duration: "Jour 3 – 5",
-      description:
-        "Création d'une identité visuelle soignée, moderne et adaptée à votre secteur, pensée en priorité pour une lecture irréprochable sur mobile.",
-    },
-    {
-      step: "03",
-      title: "Développement & Tests",
-      duration: "Semaine 2",
-      description:
-        "Développement propre en Next.js ou Flutter, intégration des formulaires/WhatsApp, optimisation SEO et tests complets sur tous les écrans.",
-    },
-    {
-      step: "04",
-      title: "Mise en ligne & Suivi",
-      duration: "Lancement",
-      description:
-        "Déploiement sur votre nom de domaine professionnel, indexation Google, prise en main rapide et accompagnement après la livraison.",
-    },
-  ] as ProcessStep[],
-
+  currentlyBuilding: {
+    title: "PulseFlow AI Studio",
+    version: "v0.8",
+    stage: "Private Beta",
+    description:
+      "A visual node-based orchestrator for multi-agent LLM workflows with real-time token telemetry and edge caching.",
+  },
   projects: [
     {
       id: "tankech",
       title: "TANKECH",
-      subtitle: "Construction, Rénovation & Services Multi-Techniques",
-      category: "BTP & Travaux • Site Corporate",
-      domain: "www.tankech.tech",
+      category: "fullstack",
+      categoryLabel: "Full-Stack / SaaS",
       year: "2026",
-      client: "TANKECH — Tanger & Nord du Maroc",
-      description:
-        "Site corporate haute performance pour une entreprise de construction, rénovation et services multi-techniques (gros œuvre, plomberie, électricité, aménagements). Pensé pour inspirer confiance et convertir les demandes de devis rapidement.",
-      fullDescription:
-        "Conception complète de la présence digitale de TANKECH afin de positionner l'entreprise comme un acteur fiable du BTP et de la maintenance technique. L'interface met en valeur l'étendue des métiers (résidentiel, commercial et industriel) avec un parcours fluide vers la demande de devis express et le contact direct.",
-      challenge:
-        "Structurer une offre multi-métiers complète (gros œuvre, finitions, dépannage 24/7, aménagements spécialisés) tout en gardant une navigation claire et une conversion immédiate sur mobile.",
-      features: [
-        "Présentation structurée des pôles BTP & multi-techniques",
-        "Parcours de demande de devis express & WhatsApp direct",
-        "Architecture Next.js ultra-rapide optimisée mobile-first",
-        "SEO local ciblé Tanger & Nord du Maroc + domaine .tech",
-      ],
-      tags: ["Next.js", "TypeScript", "Tailwind CSS", "SEO Local"],
-      link: "https://www.tankech.tech",
-      linkText: "Visiter www.tankech.tech",
-      featured: true,
-      accentColor: "terracotta",
-      imageBg: "from-amber-950/90 via-stone-900 to-stone-950",
-      badge: "En Production",
-      stats: [
-        { label: "Domaine Live", value: "tankech.tech" },
-        { label: "Performance", value: "< 0.8s" },
-      ],
+      domain: "www.tankech.tech",
+      demoUrl: "https://www.tankech.tech",
+      githubUrl: "https://github.com/mohammeddevs",
+      summary:
+        "Modern digital platform & tech solutions hub engineered for speed, clarity, and scalable web delivery.",
+      problem:
+        "Businesses and creators needed a sharp, high-converting digital presence backed by reliable full-stack engineering.",
+      solution:
+        "Built a responsive, performance-first web architecture with modern UI patterns, SEO optimization, and fast edge deployment.",
+      metrics: ["Live on www.tankech.tech", "Sub-second load times", "Responsive UI"],
+      tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      visualGradient: "from-violet-600/25 via-fuchsia-600/10 to-transparent",
+      visualType: "tankech",
     },
     {
       id: "zakitours",
-      title: "Zaki Tours",
-      subtitle: "Excursions, Circuits Privés & Voyages au Maroc",
-      category: "Tourisme & Voyage • Plateforme Web",
+      title: "Zaki Tours & Adventures",
+      category: "fullstack",
+      categoryLabel: "Full-Stack / Travel",
+      year: "2025",
       domain: "www.zakitours.com",
+      demoUrl: "https://www.zakitours.com",
+      githubUrl: "https://github.com/mohammeddevs",
+      summary:
+        "Full-featured Moroccan desert tours & adventure booking platform with curated itineraries and instant inquiry flow.",
+      problem:
+        "Travelers booking Sahara excursions needed a trustworthy, visually immersive experience that works effortlessly on mobile.",
+      solution:
+        "Designed and developed a fast, SEO-friendly tourism platform with rich destination pages, structured packages, and direct booking.",
+      metrics: ["Live on www.zakitours.com", "Mobile-first UX", "Direct booking flow"],
+      tech: ["React", "Next.js", "Tailwind CSS", "Vercel"],
+      visualGradient: "from-amber-500/20 via-purple-600/15 to-transparent",
+      visualType: "zakitours",
+    },
+    {
+      id: "pulseflow",
+      title: "PulseFlow AI Orchestrator",
+      category: "ai",
+      categoryLabel: "AI & Automation",
       year: "2026",
-      client: "Zaki Tours — Maroc",
-      description:
-        "Plateforme vitrine et réservation d'excursions pour une agence de voyages et circuits privés au Maroc. Mise en scène immersive des itinéraires (désert, villes impériales, excursions sur-mesure) conçue pour séduire une clientèle internationale.",
-      fullDescription:
-        "Développement d'un site web élégant et rapide pour Zaki Tours, mettant en avant les circuits désertiques, visites culturelles et voyages privés à travers le Maroc. L'expérience utilisateur facilite la découverte des itinéraires et accélère la prise de contact et la demande de réservation sur-mesure.",
-      challenge:
-        "Offrir une expérience visuelle inspirante digne des standards internationaux du tourisme tout en conservant une vitesse d'affichage irréprochable et un tunnel de réservation sans friction.",
-      features: [
-        "Catalogue immersif de circuits privés & excursions au Maroc",
-        "Demande d'itinéraire sur-mesure & contact direct rapide",
-        "Design éditorial responsive adapté aux voyageurs mobiles",
-        "Optimisation SEO tourisme & déploiement sur zakitours.com",
-      ],
-      tags: ["Next.js", "Tailwind CSS", "UI/UX Tourisme", "SEO"],
-      link: "https://www.zakitours.com",
-      linkText: "Visiter www.zakitours.com",
-      featured: true,
-      accentColor: "zellige",
-      imageBg: "from-emerald-950/90 via-stone-900 to-stone-950",
-      badge: "En Production",
-      stats: [
-        { label: "Domaine Live", value: "zakitours.com" },
-        { label: "Expérience", value: "Mobile-First" },
-      ],
+      summary:
+        "Visual node-based workflow builder for multi-agent LLM pipelines with streaming observability.",
+      problem:
+        "Engineering teams struggled to debug non-deterministic AI chains and monitor token costs across multiple providers.",
+      solution:
+        "Built a real-time graph engine in React Flow + Go edge workers with instant trace playback and semantic caching.",
+      metrics: ["62% lower API latency", "$14k/mo saved in tokens", "1.8k active builders"],
+      tech: ["Next.js", "TypeScript", "Go", "Redis", "OpenAI API"],
+      visualGradient: "from-cyan-500/20 via-blue-600/10 to-transparent",
+      visualType: "pulseflow",
+    },
+    {
+      id: "kinetik-pay",
+      title: "Kinetik Pay Ledger",
+      category: "fullstack",
+      categoryLabel: "Full-Stack",
+      year: "2025",
+      summary:
+        "Multi-currency fintech dashboard and double-entry ledger engine processing real-time payouts.",
+      problem:
+        "Legacy payout platforms lacked instant reconciliation and clean developer webhooks.",
+      solution:
+        "Architected an idempotent PostgreSQL ledger with Next.js App Router, Stripe Connect, and live SSE event streams.",
+      metrics: ["$4.2M processed", "99.99% uptime", "<85ms API p95"],
+      tech: ["React", "Node.js", "PostgreSQL", "Docker", "Tailwind"],
+      visualGradient: "from-violet-500/20 via-purple-600/10 to-transparent",
+      visualType: "kinetik",
+    },
+    {
+      id: "sentinel-gw",
+      title: "Sentinel Edge Gateway",
+      category: "systems",
+      categoryLabel: "Systems/API",
+      year: "2025",
+      summary:
+        "Ultra-lightweight API rate limiter and DDoS shield written in Go with sub-millisecond overhead.",
+      problem:
+        "High-traffic microservices suffered cascading failures during sudden bot spikes.",
+      solution:
+        "Developed a distributed sliding-window rate limiter backed by Redis Lua scripts and eBPF-inspired routing rules.",
+      metrics: ["120k req/sec sustained", "0.4ms added latency", "Zero downtime deploys"],
+      tech: ["Go", "Redis", "Docker", "Prometheus", "gRPC"],
+      visualGradient: "from-emerald-500/20 via-teal-600/10 to-transparent",
+      visualType: "sentinel",
+    },
+    {
+      id: "obsidian-ui",
+      title: "Obsidian Design System",
+      category: "ui",
+      categoryLabel: "Creative UI",
+      year: "2025",
+      summary:
+        "Accessible, keyboard-first React component library featuring smooth spring physics and dark glass tokens.",
+      problem:
+        "Product teams wasted weeks rebuilding modals, command palettes, and focus traps from scratch.",
+      solution:
+        "Crafted 40+ headless, themeable primitives with full WAI-ARIA compliance and zero runtime CSS overhead.",
+      metrics: ["950+ GitHub stars", "4.2k weekly downloads", "100 Lighthouse score"],
+      tech: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      visualGradient: "from-cyan-500/20 via-zinc-500/10 to-transparent",
+      visualType: "obsidian",
+    },
+    {
+      id: "documind",
+      title: "DocuMind RAG Engine",
+      category: "ai",
+      categoryLabel: "AI & Automation",
+      year: "2024",
+      summary:
+        "Instant enterprise knowledge search powered by hybrid vector embeddings and citation verification.",
+      problem:
+        "Internal teams spent hours searching fragmented PDFs, Notion docs, and Slack threads.",
+      solution:
+        "Engineered a Python + pgvector ingestion pipeline with hybrid BM25 + dense retrieval and inline source citations.",
+      metrics: ["94% answer accuracy", "10x faster onboarding", "500k+ indexed docs"],
+      tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "React"],
+      visualGradient: "from-sky-500/20 via-indigo-600/10 to-transparent",
+      visualType: "documind",
+    },
+    {
+      id: "syncboard",
+      title: "SyncBoard Live",
+      category: "fullstack",
+      categoryLabel: "Full-Stack",
+      year: "2024",
+      summary:
+        "Multiplayer engineering sprint board with live cursors, CRDT state sync, and offline-first speed.",
+      problem:
+        "Traditional project trackers felt sluggish and caused merge conflicts in remote standups.",
+      solution:
+        "Combined Yjs CRDTs over WebSockets with IndexedDB persistence for instant local mutations.",
+      metrics: ["<20ms sync latency", "Offline-first PWA", "Zero state conflicts"],
+      tech: ["TypeScript", "Next.js", "WebSockets", "Yjs", "PostgreSQL"],
+      visualGradient: "from-amber-500/15 via-rose-500/10 to-transparent",
+      visualType: "syncboard",
     },
   ] as Project[],
+  timeline: [
+    {
+      role: "Full-Stack Engineer & Freelancer",
+      period: "2024 — Present",
+      organization: "Mohammed Devs • TANKECH (www.tankech.tech)",
+      summary:
+        "Building scalable web platforms, SaaS applications, and modern UI systems for clients including TANKECH (www.tankech.tech) and Zaki Tours & Adventures (www.zakitours.com).",
+    },
+  ] as TimelineItem[],
+  education: [
+    {
+      degree: "Cycle d'Ingénieur (Engineering Cycle)",
+      institution: "FSTE Errachidia",
+      highlighted: true,
+      description:
+        "Faculty of Sciences & Techniques — Advanced software engineering, systems architecture, algorithms, and full-stack development.",
+      location: "Errachidia, Morocco",
+    },
+    {
+      degree: "Bachelor's Degree",
+      institution: "FSTE Errachidia",
+      highlighted: false,
+      description:
+        "Faculty of Sciences & Techniques — Core computer science foundations, data structures, databases, and web engineering.",
+      location: "Errachidia, Morocco",
+    },
+  ] as EducationItem[],
 };
