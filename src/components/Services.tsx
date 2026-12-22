@@ -7,13 +7,13 @@ export const Services: React.FC = () => {
   const getIcon = (iconName: string) => {
     switch (iconName) {
       case "Globe":
-        return <Globe className="w-6 h-6 text-terracotta" />;
+        return <Globe className="w-5 h-5 text-terracotta" />;
       case "Smartphone":
-        return <Smartphone className="w-6 h-6 text-zellige" />;
+        return <Smartphone className="w-5 h-5 text-zellige" />;
       case "ShieldCheck":
-        return <ShieldCheck className="w-6 h-6 text-gold" />;
+        return <ShieldCheck className="w-5 h-5 text-gold-dark" />;
       default:
-        return <Layers className="w-6 h-6 text-terracotta" />;
+        return <Layers className="w-5 h-5 text-terracotta" />;
     }
   };
 
@@ -21,59 +21,65 @@ export const Services: React.FC = () => {
     <section id="services" className="py-24 bg-sand-100 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-sand-300 pb-8">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand-200 border border-sand-300 mb-3">
-              <ZelligeStar size={14} className="text-terracotta" />
-              <span className="text-xs font-mono font-medium text-ink-muted uppercase tracking-wider">
-                Services & Offres Sur-Mesure
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-sand-300/90 pb-8">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sand-200 border border-sand-300 mb-4">
+              <ZelligeStar size={13} className="text-terracotta" />
+              <span className="text-[11px] font-mono font-medium text-ink-muted uppercase tracking-[0.14em]">
+                Services & Expertise
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-sans font-bold text-ink tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-sans font-bold text-ink tracking-tight leading-tight">
               Des solutions digitales conçues pour{" "}
-              <span className="font-serif-italic font-normal text-terracotta">générer des clients</span>
+              <span className="font-serif-italic font-normal text-terracotta">
+                développer votre activité
+              </span>
             </h2>
           </div>
-          <p className="text-sm font-mono text-ink-muted max-w-md">
-            Pas de fonctionnalités inutiles. Un développement axé sur la performance, l&apos;expérience utilisateur et les conversions locales au Maroc.
+          <p className="text-sm text-ink-muted max-w-md leading-relaxed">
+            Chaque projet est pensé autour de vos objectifs commerciaux : crédibilité visuelle,
+            vitesse d&apos;exécution et conversion directe de vos visiteurs en clients.
           </p>
         </div>
 
-        {/* Services Grid (3 numbered blocks) */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
           {siteConfig.services.map((service) => (
-            <div
+            <article
               key={service.number}
-              className="group relative glass-card rounded-2xl p-8 flex flex-col justify-between hover:shadow-xl hover:border-terracotta/40 transition-all duration-300 hover:-translate-y-1 bg-white/70"
+              className="group relative rounded-2xl p-8 flex flex-col justify-between bg-white border border-sand-300/90 shadow-sm hover:shadow-xl hover:border-terracotta/40 transition-all duration-300 hover:-translate-y-1"
             >
               <div>
                 {/* Top Bar: Number & Icon */}
-                <div className="flex items-center justify-between mb-6 pb-4 border-b border-sand-200">
-                  <span className="text-3xl font-mono font-bold text-terracotta group-hover:scale-110 transition-transform">
+                <div className="flex items-center justify-between mb-6 pb-5 border-b border-sand-200">
+                  <span className="text-2xl font-mono font-bold text-terracotta tracking-tight">
                     {service.number}
                   </span>
-                  <div className="w-12 h-12 rounded-xl bg-sand-100 border border-sand-300 flex items-center justify-center shadow-2xs group-hover:bg-sand-200 transition-colors">
+                  <div className="w-11 h-11 rounded-xl bg-sand-100 border border-sand-300/80 flex items-center justify-center group-hover:bg-sand-200 transition-colors">
                     {getIcon(service.icon)}
                   </div>
                 </div>
 
                 {/* Subtitle & Title */}
-                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-zellige mb-1 block">
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-zellige mb-2 block">
                   {service.subtitle}
                 </span>
-                <h3 className="text-xl font-sans font-bold text-ink mb-4 group-hover:text-terracotta transition-colors">
+                <h3 className="text-xl font-sans font-bold text-ink mb-3.5 group-hover:text-terracotta transition-colors">
                   {service.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-sm text-ink/80 leading-relaxed mb-6">
+                <p className="text-sm text-ink/75 leading-relaxed mb-6">
                   {service.description}
                 </p>
 
                 {/* Highlights List */}
                 <ul className="space-y-2.5 mb-8">
                   {service.highlights.map((highlight, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-xs text-ink/90 font-medium">
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-xs text-ink/90 font-medium leading-relaxed"
+                    >
                       <CheckCircle2 className="w-4 h-4 text-zellige shrink-0 mt-0.5" />
                       <span>{highlight}</span>
                     </li>
@@ -83,7 +89,7 @@ export const Services: React.FC = () => {
 
               <div>
                 {/* Tech Tags */}
-                <div className="pt-4 border-t border-sand-200/80 mb-6 flex flex-wrap gap-1.5">
+                <div className="pt-4 border-t border-sand-200 mb-5 flex flex-wrap gap-1.5">
                   {service.techs.map((tech) => (
                     <span
                       key={tech}
@@ -97,17 +103,17 @@ export const Services: React.FC = () => {
                 {/* Service CTA Link */}
                 <a
                   href={`https://wa.me/${siteConfig.developer.whatsappNumber}?text=${encodeURIComponent(
-                    `Bonjour, je suis intéressé par votre service "${service.title}". Pouvons-nous échanger ?`
+                    `Bonjour Mohammed, je suis intéressé par votre service "${service.title}". Pouvons-nous en discuter ?`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-mono font-semibold text-terracotta bg-terracotta/10 hover:bg-terracotta hover:text-white rounded-xl transition-all duration-200"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-mono font-semibold text-ink bg-sand-200/80 hover:bg-terracotta hover:text-white rounded-xl transition-all duration-200 group/btn"
                 >
-                  <span>Demander un devis pour ce service</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Demander un devis</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
                 </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

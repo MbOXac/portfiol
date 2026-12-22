@@ -23,24 +23,24 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.developer.name} — Développeur Web & Mobile sur-mesure au Maroc`,
+  title: `${siteConfig.developer.name} — Développeur Web & Mobile Sur-Mesure au Maroc`,
   description:
-    "Création de sites web vitrines modernes et d'applications mobiles Flutter & Firebase pour entreprises marocaines (BTP, restaurants, cliniques, hôtels, commerces). Demandez votre devis sur WhatsApp.",
+    "Conception de sites web vitrines haute performance et d'applications mobiles Flutter & Firebase pour entreprises au Maroc (BTP, tourisme, hôtels, restaurants, cliniques, commerces).",
   keywords: [
     "Développeur Web Maroc",
     "Développeur Mobile Flutter",
     "Création site web Casablanca",
     "Site vitrine BTP Maroc",
-    "Application mobile restaurant Maroc",
+    "Site web agence de voyage Maroc",
     "Next.js Maroc",
     "Firebase Flutter",
-    "Devis site web gratuit Maroc",
+    "Devis site web professionnel Maroc",
   ],
   authors: [{ name: siteConfig.developer.name }],
   openGraph: {
-    title: `${siteConfig.developer.name} | Développeur Web & Mobile Maroc`,
+    title: `${siteConfig.developer.name} | Développeur Web & Mobile — Maroc`,
     description:
-      "Boostez votre entreprise au Maroc avec un site vitrine ultra-rapide ou une application mobile Android/iOS sur-mesure.",
+      "Des sites web rapides et crédibles et des applications mobiles sur-mesure pour développer votre activité au Maroc.",
     locale: "fr_MA",
     type: "website",
   },
